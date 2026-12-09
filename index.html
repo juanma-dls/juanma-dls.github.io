@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juan Manuel de los Santos</title>
-<meta name="claude:search" content="Portfolio profesional de un desarrollador de software, en fondo oscuro con acentos de color. Presenta su perfil, un diagrama de la arquitectura de sus sistemas, casos de estudio ilustrados con problema, solución, decisiones técnicas y stack, su experiencia laboral, habilidades y contacto. Similar a un CV online o una página personal de developer.">
+<meta name="claude:search" content="Portfolio profesional de un desarrollador de software, en fondo oscuro con acentos de color. Presenta su perfil, un diagrama de la arquitectura de sus sistemas, casos de estudio ilustrados con problema, solución, decisiones técnicas y stack, su experiencia laboral, habilidades y contacto. Disponible en español e inglés. Similar a un CV online o una página personal de developer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <style>
@@ -12,7 +12,7 @@
    IDEA: una monografía de obras: cada proyecto tiene su color, su ilustración y su ficha técnica.
    PICTURE: diagrama de arquitectura con Rails al centro; cada caso con una mini ilustración de su producto.
    COLOUR and TYPE: grafito #131316; acentos por proyecto: naranja vía pública, turquesa verano, violeta territorio, verde planilla; amarillo Rails. Hanken Grotesk.
-   LAYOUT: hero en dos columnas, casos alternando relato y ficha ilustrada, perfil y contacto. */
+   LAYOUT: hero, experiencia, casos alternando relato y ficha ilustrada, perfil y contacto. Bilingüe ES/EN. */
 :root{color-scheme:dark;--bg:#131316;--pl:#1c1c21;--pl2:#25252b;--ln:#323239;--ink:#f1f0ec;--mu:#a5a4ad;--y:#ffd23f;--o:#ff8a3d;--t:#2ec4d6;--v:#a78bfa;--g:#34c779}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -36,11 +36,13 @@ nav .me i b{display:grid;place-items:center;border-radius:8px;background:var(--b
 nav a.l{color:var(--mu);text-decoration:none;padding:10px 0;font-size:15px}nav a.l:hover{color:var(--ink)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,210,63,.55)}70%,100%{box-shadow:0 0 0 12px rgba(255,210,63,0)}}
 nav a.cta{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:var(--y);color:#1b1a12;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap;animation:pulse 2.4s ease-out 3;transition:transform .2s,background .2s}
-nav a.cta::after{content:"→"}nav a.cta:hover{background:#ffe26f;transform:translateY(-1px)}
+nav a.cta::after{content:"→"}
+nav .lg{font:inherit;font-weight:800;font-size:13.5px;min-width:44px;min-height:40px;border-radius:999px;border:1px solid var(--ln);background:transparent;color:var(--ink);cursor:pointer}nav .lg:hover{border-color:var(--ink)}nav a.cta:hover{background:#ffe26f;transform:translateY(-1px)}
 @media(max-width:760px){nav .wrap{flex-wrap:nowrap;gap:12px;padding:8px 14px}nav a.cta{padding:0 14px;min-height:38px;font-size:14.5px}nav a.cta::after{content:none}nav .me .nm{display:none}nav a.l{font-size:15px;white-space:nowrap}}
+@media(max-width:480px){nav a.l{display:none}}
 @media(max-width:760px){.glow{width:240px!important;height:240px!important;opacity:.28}}
 </style>
-<nav><div class="wrap"><a class="me" href="#inicio" aria-label="Juan Manuel de los Santos, inicio"><i aria-hidden="true"><b>JM</b></i><span class="nm">Juan Manuel de los Santos</span></a><a class="l" href="#proyectos">Proyectos</a><a class="l" href="#experiencia">Experiencia</a><a class="cta" href="#contacto">Hablemos</a></div></nav>
+<nav><div class="wrap"><a class="me" href="#inicio" aria-label="Juan Manuel de los Santos, inicio"><i aria-hidden="true"><b>JM</b></i><span class="nm">Juan Manuel de los Santos</span></a><a class="l" href="#experiencia" data-i="n_exp">Experiencia</a><a class="l" href="#proyectos" data-i="n_proj">Proyectos</a><a class="cta" href="#contacto" data-i="n_cta">Hablemos</a><button class="lg" type="button" id="lg" aria-label="Switch to English">EN</button></div></nav>
 
 <style>
 #inicio{position:relative;overflow:hidden}
@@ -71,15 +73,15 @@ nav a.cta::after{content:"→"}nav a.cta:hover{background:#ffe26f;transform:tran
   <div class="glow" style="width:300px;height:300px;background:var(--t);top:10%;right:-120px;opacity:.25"></div>
   <div class="wrap hero">
   <div>
-    <span class="hi"><i></i>Disponible para nuevos proyectos</span>
+    <span class="hi"><i></i><span data-i="avail">Disponible para nuevos proyectos</span></span>
     <h1>Juan Manuel <span>de los Santos</span></h1>
     <p class="role"><b>SSR Software Developer</b> · Mendoza, Argentina</p>
-    <p class="lead">Más de 4 años diseñando y desarrollando aplicaciones web de punta a punta, del modelo de datos al deploy: reglas de negocio claras, integraciones confiables y datos que no se pierden.</p>
-    <div class="hstack" aria-label="Stack principal"><span style="--c:#ff5d5d">Ruby on Rails</span><span style="--c:#61dafb">React</span><span style="--c:#4f9cf0">TypeScript</span><span style="--c:#34c779">Node.js</span><span style="--c:#a5a4ad">Kafka</span><span style="--c:#ff8a3d">Redis</span><span style="--c:#2ec4d6">MySQL</span><span style="--c:#6aa9ff">Docker</span></div>
-    <div class="btns"><a class="btn pri" href="#proyectos">Ver proyectos</a><a class="btn ac" href="#contacto">Hablemos →</a><a class="btn" href="https://linkedin.com/in/juanmadls" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://github.com/juanma-dls" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    <p class="lead" data-i="lead">Más de 4 años diseñando y desarrollando aplicaciones web de punta a punta, del modelo de datos al deploy: reglas de negocio claras, integraciones confiables y datos que no se pierden.</p>
+    <div class="hstack"><span style="--c:#ff5d5d">Ruby on Rails</span><span style="--c:#61dafb">React</span><span style="--c:#4f9cf0">TypeScript</span><span style="--c:#34c779">Node.js</span><span style="--c:#a5a4ad">Kafka</span><span style="--c:#ff8a3d">Redis</span><span style="--c:#2ec4d6">MySQL</span><span style="--c:#6aa9ff">Docker</span></div>
+    <div class="btns"><a class="btn pri" href="#experiencia" data-i="b_exp">Ver experiencia</a><a class="btn ac" href="#contacto" data-i="b_talk">Hablemos →</a><a class="btn" href="https://linkedin.com/in/juanmadls" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://github.com/juanma-dls" target="_blank" rel="noopener noreferrer">GitHub</a></div>
   </div>
   <figure class="plan" style="margin:0">
-    <svg viewBox="0 0 600 400" role="img" aria-label="Diagrama: Ruby on Rails al centro, conectado con React y TypeScript, Hotwire, Google Sheets API, MySQL y jobs, notificaciones push y Docker">
+    <svg viewBox="0 0 600 400" role="img" id="diag" aria-label="">
       <defs>
         <pattern id="gr" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#26262c"/></pattern>
         <radialGradient id="core" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe57a"/><stop offset="1" stop-color="#ffb020"/></radialGradient>
@@ -102,8 +104,37 @@ nav a.cta::after{content:"→"}nav a.cta:hover{background:#ffe26f;transform:tran
         <g transform="translate(150 154)"><rect x="-96" y="-21" width="192" height="42" rx="12" fill="#251f38" stroke="#a78bfa"/><text y="5">Jobs · Push · Docker</text></g>
       </g>
     </svg>
-    <figcaption>Así construyo los sistemas: monolitos Rails con API y front</figcaption>
+    <figcaption data-i="cap">Así construyo los sistemas: monolitos Rails con API y front</figcaption>
   </figure>
+</div></section>
+
+<style>
+.xp{display:grid;grid-template-columns:minmax(0,1fr);gap:0;position:relative}
+.job{--c:var(--y);display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-top:1px solid var(--ln)}
+.job:first-child{border-top:0;padding-top:0}
+.when{color:var(--mu);font-size:14.5px;font-weight:600;line-height:1.5}
+.when .now{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;color:#7fe0ab;background:rgba(52,199,121,.12);padding:3px 10px;border-radius:999px}
+.when .now::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g)}
+.job h3{margin:0 0 2px;font-size:clamp(21px,2.2vw,25px);font-weight:800;line-height:1.2;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.job h3::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
+.job .rl{margin:0 0 4px;font-weight:600;color:color-mix(in srgb,var(--c) 70%,#fff)}
+.job .bz{margin:0 0 12px;color:var(--mu);font-size:15.5px}
+.job ul{margin:0 0 14px;padding:0;list-style:none}
+.job li{position:relative;padding-left:20px;margin:7px 0;max-width:70ch}
+.job li::before{content:"";position:absolute;left:2px;top:.68em;width:8px;height:2px;background:var(--c)}
+.edu{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.edu div{flex:1 1 260px;background:var(--pl);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
+.edu b{display:block}.edu span{color:var(--mu);font-size:14.5px}
+@media(max-width:700px){.job{grid-template-columns:1fr;gap:8px}}
+</style>
+<section class="band" id="experiencia"><div class="wrap">
+  <h2 data-i="x_h">Experiencia</h2>
+  <p class="sub" data-i="x_sub">Producto, integraciones entre sistemas y liderazgo técnico, en empresas privadas y en el sector público.</p>
+  <div class="xp" id="xp"></div>
+  <div class="edu">
+    <div><b data-i="e1">Tecnicatura Superior en Desarrollo de Software</b><span>IES 9-023 · Mendoza · 2020 – 2023</span></div>
+    <div><b data-i="e2">Inglés B2</b><span data-i="e2s">Curso acelerado · en curso desde 2026</span></div>
+  </div>
 </div></section>
 
 <style>
@@ -131,38 +162,9 @@ nav a.cta::after{content:"→"}nav a.cta:hover{background:#ffe26f;transform:tran
 @media(max-width:900px){.case{grid-template-columns:1fr}.case:nth-child(even) .txt{order:0}}
 </style>
 <section class="band" id="proyectos" style="background:#17171b;border-block:1px solid var(--ln)"><div class="wrap">
-  <h2>Proyectos destacados</h2>
-  <p class="sub">Sistemas reales, con usuarios reales. Tres tienen código privado, así que acá cuento el problema, la solución y las decisiones técnicas detrás.</p>
+  <h2 data-i="p_h">Proyectos destacados</h2>
+  <p class="sub" data-i="p_sub">Sistemas reales, con usuarios reales. Tres tienen código privado, así que acá cuento el problema, la solución y las decisiones técnicas detrás.</p>
   <div id="cases"></div>
-</div></section>
-
-<style>
-.xp{display:grid;grid-template-columns:minmax(0,1fr);gap:0;position:relative}
-.job{--c:var(--y);display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:26px 0;border-top:1px solid var(--ln)}
-.job:first-child{border-top:0;padding-top:0}
-.when{color:var(--mu);font-size:14.5px;font-weight:600;line-height:1.5}
-.when .now{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;color:#7fe0ab;background:rgba(52,199,121,.12);padding:3px 10px;border-radius:999px}
-.when .now::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g)}
-.job h3{margin:0 0 2px;font-size:clamp(21px,2.2vw,25px);font-weight:800;line-height:1.2;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.job h3::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
-.job .rl{margin:0 0 4px;font-weight:600;color:color-mix(in srgb,var(--c) 70%,#fff)}
-.job .bz{margin:0 0 12px;color:var(--mu);font-size:15.5px}
-.job ul{margin:0 0 14px;padding:0;list-style:none}
-.job li{position:relative;padding-left:20px;margin:7px 0;max-width:70ch}
-.job li::before{content:"";position:absolute;left:2px;top:.68em;width:8px;height:2px;background:var(--c)}
-.edu{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
-.edu div{flex:1 1 260px;background:var(--pl);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
-.edu b{display:block}.edu span{color:var(--mu);font-size:14.5px}
-@media(max-width:700px){.job{grid-template-columns:1fr;gap:8px}}
-</style>
-<section class="band" id="experiencia" style="border-bottom:1px solid var(--ln)"><div class="wrap">
-  <h2>Experiencia</h2>
-  <p class="sub">Producto, integraciones entre sistemas y liderazgo técnico, en empresas privadas y en el sector público.</p>
-  <div class="xp" id="xp"></div>
-  <div class="edu">
-    <div><b>Tecnicatura Superior en Desarrollo de Software</b><span>IES 9-023 · Mendoza · 2020 – 2023</span></div>
-    <div><b>Inglés B2</b><span>Curso acelerado · en curso desde 2026</span></div>
-  </div>
 </div></section>
 
 <style>
@@ -180,14 +182,14 @@ nav a.cta::after{content:"→"}nav a.cta:hover{background:#ffe26f;transform:tran
 </style>
 <section class="band" id="perfil"><div class="wrap prof">
   <div>
-    <h2>Perfil</h2>
-    <p>Soy SSR Software Developer con más de 4 años de experiencia en aplicaciones web con Ruby on Rails, React, Node.js y TypeScript.</p>
-    <p>Lideré desarrollos de punta a punta y fui mentor de desarrolladores junior en equipos ágiles (Scrum, Kanban), trabajando cerca de producto.</p>
-    <p>Me importa que el software resuelva el problema real: reglas de negocio claras, datos que no se pierden y herramientas que cualquiera pueda usar sin capacitación.</p>
+    <h2 data-i="f_h">Perfil</h2>
+    <p data-i="f1">Soy SSR Software Developer con más de 4 años de experiencia en aplicaciones web con Ruby on Rails, React, Node.js y TypeScript.</p>
+    <p data-i="f2">Lideré desarrollos de punta a punta y fui mentor de desarrolladores junior en equipos ágiles (Scrum, Kanban), trabajando cerca de producto.</p>
+    <p data-i="f3">Me importa que el software resuelva el problema real: reglas de negocio claras, datos que no se pierden y herramientas que cualquiera pueda usar sin capacitación.</p>
     <div class="facts">
-      <div class="fact" style="background:rgba(255,210,63,.1)"><b style="color:var(--y)">+4</b><span>años de experiencia</span></div>
-      <div class="fact" style="background:rgba(46,196,214,.1)"><b style="color:var(--t)">E2E</b><span>desarrollos liderados de punta a punta</span></div>
-      <div class="fact" style="background:rgba(167,139,250,.1)"><b style="color:var(--v)">Mentor</b><span>de desarrolladores junior</span></div>
+      <div class="fact" style="background:rgba(255,210,63,.1)"><b style="color:var(--y)">+4</b><span data-i="k1">años de experiencia</span></div>
+      <div class="fact" style="background:rgba(46,196,214,.1)"><b style="color:var(--t)">E2E</b><span data-i="k2">desarrollos liderados de punta a punta</span></div>
+      <div class="fact" style="background:rgba(167,139,250,.1)"><b style="color:var(--v)">Mentor</b><span data-i="k3">de desarrolladores junior</span></div>
     </div>
   </div>
   <div class="skills" id="skills"></div>
@@ -210,13 +212,13 @@ footer{padding:28px max(5vw,16px);color:var(--mu);font-size:14px;text-align:cent
 </style>
 <section class="band" id="contacto" style="padding-top:0"><div class="wrap">
   <div class="ct">
-    <h2>Hablemos</h2>
-    <p>¿Tenés un proyecto, una vacante o un sistema que necesita crecer? Escribime por el medio que te quede más cómodo.</p>
+    <h2 data-i="c_h">Hablemos</h2>
+    <p data-i="c_p">¿Tenés un proyecto, una vacante o un sistema que necesita crecer? Escribime por el medio que te quede más cómodo.</p>
     <div class="cg">
-      <div class="cc" style="--c:var(--y)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><small>Email</small><strong id="em">Escribime por correo</strong>
-        <div class="row" id="emr"><button class="mini" type="button" id="emb">Mostrar email</button></div></div>
-      <div class="cc" style="--c:var(--g)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg></span><small>WhatsApp</small><strong>Escribime directo</strong>
-        <div class="row"><button class="mini" type="button" id="wab">Abrir WhatsApp</button></div></div>
+      <div class="cc" style="--c:var(--y)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><small>Email</small><strong id="em" data-i="c_em">Escribime por correo</strong>
+        <div class="row" id="emr"><button class="mini" type="button" id="emb" data-i="c_show">Mostrar email</button></div></div>
+      <div class="cc" style="--c:var(--g)"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z"/></svg></span><small>WhatsApp</small><strong data-i="c_wa">Escribime directo</strong>
+        <div class="row"><button class="mini" type="button" id="wab" data-i="c_open">Abrir WhatsApp</button></div></div>
       <a class="cc" style="--c:#4ea3e6" href="https://linkedin.com/in/juanmadls" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z"/></svg></span><small>LinkedIn</small><strong>in/juanmadls</strong></a>
       <a class="cc" style="--c:var(--v)" href="https://github.com/juanma-dls" target="_blank" rel="noopener noreferrer"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></span><small>GitHub</small><strong>juanma-dls</strong></a>
     </div>
@@ -229,124 +231,216 @@ footer{padding:28px max(5vw,16px);color:var(--mu);font-size:14px;text-align:cent
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(x,y,s,w,f,txt,a)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${f}"${a?` text-anchor="${a}"`:''}>${esc(txt)}</text>`;
 
-const illReclamos=()=>{
+const UI={
+ es:{n_exp:'Experiencia',n_proj:'Proyectos',n_cta:'Hablemos',avail:'Disponible para nuevos proyectos',
+  lead:'Más de 4 años diseñando y desarrollando aplicaciones web de punta a punta, del modelo de datos al deploy: reglas de negocio claras, integraciones confiables y datos que no se pierden.',
+  b_exp:'Ver experiencia',b_talk:'Hablemos →',cap:'Así construyo los sistemas: monolitos Rails con API y front',
+  diag:'Diagrama: Ruby on Rails al centro, conectado con React y TypeScript, Hotwire, Google Sheets API, MySQL y jobs, notificaciones push y Docker',
+  x_h:'Experiencia',x_sub:'Producto, integraciones entre sistemas y liderazgo técnico, en empresas privadas y en el sector público.',
+  e1:'Tecnicatura Superior en Desarrollo de Software',e2:'Inglés B2',e2s:'Curso acelerado · en curso desde 2026',
+  p_h:'Proyectos destacados',p_sub:'Sistemas reales, con usuarios reales. Tres tienen código privado, así que acá cuento el problema, la solución y las decisiones técnicas detrás.',
+  f_h:'Perfil',f1:'Soy SSR Software Developer con más de 4 años de experiencia en aplicaciones web con Ruby on Rails, React, Node.js y TypeScript.',
+  f2:'Lideré desarrollos de punta a punta y fui mentor de desarrolladores junior en equipos ágiles (Scrum, Kanban), trabajando cerca de producto.',
+  f3:'Me importa que el software resuelva el problema real: reglas de negocio claras, datos que no se pierden y herramientas que cualquiera pueda usar sin capacitación.',
+  k1:'años de experiencia',k2:'desarrollos liderados de punta a punta',k3:'de desarrolladores junior',
+  c_h:'Hablemos',c_p:'¿Tenés un proyecto, una vacante o un sistema que necesita crecer? Escribime por el medio que te quede más cómodo.',
+  c_em:'Escribime por correo',c_show:'Mostrar email',c_wa:'Escribime directo',c_open:'Abrir WhatsApp',
+  write:'Escribir',copy:'Copiar',copied:'¡Copiado!',nocopy:'No se pudo copiar',
+  now:'Actual',tech:'Decisiones técnicas',priv:'Código privado',repo:'Ver repositorio →',lg:'EN',lgl:'Switch to English',title:'Juan Manuel de los Santos · Software Developer'},
+ en:{n_exp:'Experience',n_proj:'Projects',n_cta:"Let's talk",avail:'Available for new projects',
+  lead:'4+ years designing and building web applications end to end, from the data model to deployment: clear business rules, reliable integrations and data that never gets lost.',
+  b_exp:'See experience',b_talk:"Let's talk →",cap:'How I build systems: Rails monoliths with an API and a frontend',
+  diag:'Diagram: Ruby on Rails at the center, connected to React and TypeScript, Hotwire, Google Sheets API, MySQL, and jobs, push notifications and Docker',
+  x_h:'Experience',x_sub:'Product work, system integrations and technical leadership, in private companies and the public sector.',
+  e1:'Higher Technical Degree in Software Development',e2:'English B2',e2s:'Intensive course · in progress since 2026',
+  p_h:'Featured projects',p_sub:'Real systems with real users. Three live in private repositories, so here I explain the problem, the solution and the technical decisions behind them.',
+  f_h:'Profile',f1:"I'm an SSR Software Developer with 4+ years of experience building web applications with Ruby on Rails, React, Node.js and TypeScript.",
+  f2:"I've led projects end to end and mentored junior developers in agile teams (Scrum, Kanban), working closely with product.",
+  f3:'I care about software that solves the real problem: clear business rules, data that never gets lost and tools anyone can use without training.',
+  k1:'years of experience',k2:'projects led end to end',k3:'to junior developers',
+  c_h:"Let's talk",c_p:'Have a project, an opening or a system that needs to grow? Reach out however works best for you.',
+  c_em:'Send me an email',c_show:'Show email',c_wa:'Message me directly',c_open:'Open WhatsApp',
+  write:'Write',copy:'Copy',copied:'Copied!',nocopy:"Couldn't copy",
+  now:'Current',tech:'Technical decisions',priv:'Private code',repo:'View repository →',lg:'ES',lgl:'Cambiar a español',title:'Juan Manuel de los Santos · Software Developer'}
+};
+
+const IL={
+ es:{rc:'Reclamo #2027-0142',rt:'Bache en calzada',rs:['Nuevo','En inspección','En reparación','Resuelto'],
+  es1:'Paso 2 de 3 · Elegí la sede',es2:'Polideportivo Ciudad',eg:[['3 a 5 años','Últimos lugares'],['6 a 8 años','Hay lugar'],['9 a 12 años','Completo']],
+  t1:'Orden de atención',t2:'Demandas abiertas: 24',tr:[['Vencida','Luminaria apagada','17 días'],['Urgente','Pérdida de agua','2 días'],['Alta','Poda de árbol','5 días'],['Normal','Recolección','1 día']],
+  f1:'Votación 2027',ff:['Nombre','DNI','Tu voto'],f2:'Planilla de la organización'},
+ en:{rc:'Report #2027-0142',rt:'Road pothole',rs:['New','Under inspection','Under repair','Resolved'],
+  es1:'Step 2 of 3 · Choose a venue',es2:'City Sports Center',eg:[['Ages 3 to 5','Last spots'],['Ages 6 to 8','Spots open'],['Ages 9 to 12','Full']],
+  t1:'Priority order',t2:'Open requests: 24',tr:[['Overdue','Street light out','17 days'],['Urgent','Water leak','2 days'],['High','Tree pruning','5 days'],['Normal','Waste pickup','1 day']],
+  f1:'Vote 2027',ff:['Name','ID number','Your vote'],f2:"Organization's sheet"}
+};
+
+const illReclamos=L=>{
  const pins=[[70,70,'#ff8a3d'],[150,118,'#ffd23f'],[112,160,'#34c779'],[210,74,'#ff5d5d']];
+ const cs=['#a5a4ad','#ffd23f','#ff8a3d','#34c779'];
  return `<svg viewBox="0 0 420 220" aria-hidden="true"><rect width="420" height="220" fill="#16191c"/>
  <g stroke="#2a3036" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 120 Q120 90 260 140"/><path d="M90 -10 L130 230"/><path d="M190 -10 Q170 110 240 230"/></g>
  <g stroke="#3a424a" stroke-width="1.5" stroke-dasharray="6 6" fill="none"><path d="M-10 120 Q120 90 260 140"/><path d="M90 -10 L130 230"/></g>
  ${pins.map(([x,y,c])=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="18" rx="9" ry="3" fill="#000" opacity=".4"/><path d="M0 18 C-12 2 -12 -14 0 -14 C12 -14 12 2 0 18Z" fill="${c}"/><circle cy="-3" r="4.5" fill="#16191c"/></g>`).join('')}
  <rect x="262" y="22" width="140" height="176" rx="12" fill="#1f2328" stroke="#323a42"/>
- ${t(276,46,12,700,'#a5a4ad','Reclamo #2027-0142')}
- ${t(276,68,14,700,'#f1f0ec','Bache en calzada')}
- ${[['Nuevo','#a5a4ad'],['En inspección','#ffd23f'],['En reparación','#ff8a3d'],['Resuelto','#34c779']].map(([s,c],i)=>`<circle cx="284" cy="${92+i*26}" r="5" fill="${c}"/>${i<3?`<path d="M284 ${97+i*26}V${113+i*26}" stroke="#3a424a"/>`:''}${t(296,96+i*26,12.5,600,i===3?'#f1f0ec':'#c9c8cf',s)}`).join('')}
+ ${t(276,46,12,700,'#a5a4ad',L.rc)}${t(276,68,14,700,'#f1f0ec',L.rt)}
+ ${L.rs.map((s,i)=>`<circle cx="284" cy="${92+i*26}" r="5" fill="${cs[i]}"/>${i<3?`<path d="M284 ${97+i*26}V${113+i*26}" stroke="#3a424a"/>`:''}${t(296,96+i*26,12.5,600,i===3?'#f1f0ec':'#c9c8cf',s)}`).join('')}
  </svg>`;
 };
-const illEscuelas=()=>{
- const g=[['3 a 5 años',.92,'Últimos lugares','#ffd23f'],['6 a 8 años',.55,'Hay lugar','#34c779'],['9 a 12 años',1,'Completo','#ff5d5d']];
+const illEscuelas=L=>{
+ const g=[[.92,'#ffd23f'],[.55,'#34c779'],[1,'#ff5d5d']];
  return `<svg viewBox="0 0 420 220" aria-hidden="true"><rect width="420" height="220" fill="#12201f"/>
  <circle cx="372" cy="44" r="26" fill="#ffd23f"/><circle cx="372" cy="44" r="38" fill="#ffd23f" opacity=".15"/>
  <path d="M0 200 Q60 186 120 200 T240 200 T360 200 T480 200 V220 H0Z" fill="#2ec4d6" opacity=".35"/>
- ${t(24,40,12,700,'#7fdce6','Paso 2 de 3 · Elegí la sede')}
- ${t(24,64,16,800,'#f1f0ec','Polideportivo Ciudad')}
- ${g.map(([n,p,s,c],i)=>{const y=90+i*36;return `${t(24,y,12.5,600,'#c9c8cf',n)}<rect x="24" y="${y+7}" width="250" height="9" rx="4.5" fill="#21302f"/><rect x="24" y="${y+7}" width="${250*p}" height="9" rx="4.5" fill="${c}"/>${t(286,y+16,12,700,c,s)}`}).join('')}
+ ${t(24,40,12,700,'#7fdce6',L.es1)}${t(24,64,16,800,'#f1f0ec',L.es2)}
+ ${g.map(([p,c],i)=>{const y=90+i*36;const [n,s]=L.eg[i];return `${t(24,y,12.5,600,'#c9c8cf',n)}<rect x="24" y="${y+7}" width="250" height="9" rx="4.5" fill="#21302f"/><rect x="24" y="${y+7}" width="${250*p}" height="9" rx="4.5" fill="${c}"/>${t(286,y+16,12,700,c,s)}`}).join('')}
  </svg>`;
 };
-const illTerritorio=()=>{
- const r=[['Vencida','Luminaria apagada','#ff5d5d','17 días'],['Urgente','Pérdida de agua','#ff8a3d','2 días'],['Alta','Poda de árbol','#ffd23f','5 días'],['Normal','Recolección','#a5a4ad','1 día']];
+const illTerritorio=L=>{
+ const cs=['#ff5d5d','#ff8a3d','#ffd23f','#a5a4ad'];
  return `<svg viewBox="0 0 420 220" aria-hidden="true"><rect width="420" height="220" fill="#191626"/>
- ${t(22,36,12,700,'#c4b5fd','Orden de atención')}
- ${t(398,36,12,600,'#a5a4ad','Demandas abiertas: 24','end')}
- ${r.map(([p,d,c,a],i)=>{const y=52+i*40;return `<rect x="18" y="${y}" width="384" height="32" rx="9" fill="${i?'#221f33':'#2d1f2a'}" stroke="${i?'#2f2a45':'#5a2a33'}"/><rect x="30" y="${y+9}" width="62" height="14" rx="7" fill="${c}" opacity=".2"/>${t(61,y+20,10.5,800,c,p,'middle')}${t(104,y+21,13,600,'#f1f0ec',d)}${t(388,y+21,12,600,'#a5a4ad',a,'end')}`}).join('')}
+ ${t(22,36,12,700,'#c4b5fd',L.t1)}${t(398,36,12,600,'#a5a4ad',L.t2,'end')}
+ ${L.tr.map(([p,d,a],i)=>{const y=52+i*40,c=cs[i];return `<rect x="18" y="${y}" width="384" height="32" rx="9" fill="${i?'#221f33':'#2d1f2a'}" stroke="${i?'#2f2a45':'#5a2a33'}"/><rect x="28" y="${y+9}" width="68" height="14" rx="7" fill="${c}" opacity=".2"/>${t(62,y+20,10.5,800,c,p,'middle')}${t(108,y+21,13,600,'#f1f0ec',d)}${t(388,y+21,12,600,'#a5a4ad',a,'end')}`}).join('')}
  </svg>`;
 };
-const illFormularios=()=>`<svg viewBox="0 0 420 220" aria-hidden="true"><rect width="420" height="220" fill="#13201a"/>
+const illFormularios=L=>`<svg viewBox="0 0 420 220" aria-hidden="true"><rect width="420" height="220" fill="#13201a"/>
  <rect x="20" y="24" width="150" height="172" rx="12" fill="#1c2a22" stroke="#2b4134"/>
- ${t(34,48,13,800,'#f1f0ec','Votación 2027')}
- ${['Nombre','DNI','Tu voto'].map((l,i)=>`${t(34,74+i*38,11,600,'#9fc7b0',l)}<rect x="34" y="${80+i*38}" width="122" height="18" rx="5" fill="#13201a" stroke="#2b4134"/>`).join('')}
+ ${t(34,48,13,800,'#f1f0ec',L.f1)}
+ ${L.ff.map((l,i)=>`${t(34,74+i*38,11,600,'#9fc7b0',l)}<rect x="34" y="${80+i*38}" width="122" height="18" rx="5" fill="#13201a" stroke="#2b4134"/>`).join('')}
  <rect x="34" y="174" width="70" height="14" rx="7" fill="#34c779"/>
  <g fill="none" stroke="#34c779" stroke-width="2" stroke-linecap="round"><path d="M180 110 H236" stroke-dasharray="4 6"/><path d="M230 104 L238 110 L230 116"/></g>
  ${t(208,98,10.5,700,'#7fe0ab','sync','middle')}
  <rect x="248" y="24" width="152" height="172" rx="12" fill="#f4f7f5"/>
  <rect x="248" y="24" width="152" height="26" rx="12" fill="#1e8e4e"/><rect x="248" y="38" width="152" height="12" fill="#1e8e4e"/>
- ${t(260,42,11.5,800,'#fff','Planilla de la organización')}
+ ${t(260,42,11.5,800,'#fff',L.f2)}
  ${[0,1,2,3,4,5].map(i=>`<path d="M248 ${70+i*21}H400" stroke="#d6e2db"/>`).join('')}<path d="M296 50V196M348 50V196" stroke="#d6e2db"/>
  ${[['A. Gómez','28.***.***','B'],['L. Pérez','35.***.***','A'],['M. Ruiz','41.***.***','B'],['J. Sosa','30.***.***','C']].map((r,i)=>r.map((v,j)=>t(254+j*50,85+i*21,9.5,600,'#36463d',v)).join('')).join('')}
  <circle cx="388" cy="182" r="18" fill="#34c779"/><path d="M380 182 l6 6 l11 -12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
  </svg>`;
 
-const cases=[
- {c:'var(--o)',n:'Reclamos Vía Pública',ctx:'Municipalidad de Maipú',st:'Freelance · En producción',ill:illReclamos,
-  pb:'Plataforma que usan a diario más de 25 usuarios municipales para gestionar los reclamos de vía pública de los vecinos, desde que se cargan en la calle hasta que el área correspondiente los resuelve.',
-  pts:['Carga con foto y ubicación en mapa; la delegación responsable se asigna sola según dónde está el reclamo.','Flujo de estados (Nuevo → Inspección → Cuadrilla → Reparación → Resuelto) con historial completo y observaciones.','Derivación a áreas municipales, niveles de urgencia y fichas imprimibles de cada caso.','Permisos por rol (administrador, controlador, cargador): cada usuario ve solo los módulos y reclamos que le corresponden.'],
-  hl:[['PWA con notificaciones push','Avisa a los involucrados cada vez que un reclamo cambia de estado.'],['Asignación geográfica automática','Se calcula en el servidor al guardar, nunca viene del cliente.'],['API optimizada y consistente','Sin consultas N+1, y con transacciones que mantienen cada reclamo en sintonía con su historial.']],
-  tg:['Ruby on Rails','React','TypeScript','Leaflet','Tailwind','MySQL','PWA','Docker'],url:''},
- {c:'var(--t)',n:'Escuelas de Verano',ctx:'Municipalidad de Maipú',st:'Freelance',ill:illEscuelas,
-  pb:'Preinscripción online a las escuelas de verano de los polideportivos municipales, con cupos por sede y un panel para revisar cada solicitud. Reemplazó un sistema legacy en PHP que aceptaba preinscripciones por encima del cupo real.',
-  pts:['Migración a Ruby on Rails con un modelo de datos nuevo: cupos por edad y por deporte conviven en un mismo polideportivo.','Formulario público con varios chicos por responsable, grupo asignado según la edad, control de DNI duplicados y captcha.','Panel administrativo con acceso por LDAP: sedes, tarifas, grupos, aprobación de preinscripciones e historial de cada familia.','Catálogos de localidades y barrios alineados con el CRM municipal, listos para exportar.'],
-  hl:[['Cupos sin sobreventa','El lugar se valida con bloqueo al enviar: dos familias no pueden quedarse con el último.'],['Antibots','Captcha de Cloudflare Turnstile obligatorio en producción.'],['Plazo de 30 minutos','Cada preinscripción tiene un tiempo límite para no retener cupos sin usar.']],
-  tg:['Rails 8.1','Hotwire','Bootstrap 5','MySQL 8','LDAP','Docker','CI/CD'],url:''},
- {c:'var(--v)',n:'Territorio',ctx:'Proyecto freelance',st:'',ill:illTerritorio,
-  pb:'Aplicación de gestión territorial que reemplaza planillas en papel: equipos en la calle registran contactos, sus necesidades y las demandas de los vecinos, y coordinación les hace seguimiento.',
-  pts:['Demandas vecinales con prioridad, derivación, estados y registro de cada movimiento.','Orden de atención automático: primero las vencidas (15 días sin movimiento), después por prioridad y antigüedad.','Planillas digitales por campaña, con campos configurables y numeración anual.','Acceso por invitación y permisos por rol: cada uno ve lo suyo, los responsables a su equipo y coordinación todo.'],
-  hl:[['Campos dinámicos sin perder datos','Un campo existente no se borra ni cambia de tipo: solo se desactiva.'],['Numeración concurrente segura','Reintenta si dos planillas toman el mismo número a la vez.'],['Pensada para el celular','PWA con mapa y front en React 19.']],
-  tg:['Ruby on Rails','React 19','TypeScript','Leaflet','Tailwind','MySQL','RSpec','PWA'],url:''},
- {c:'var(--g)',n:'Formularios',ctx:'Proyecto propio',st:'En desarrollo avanzado',ill:illFormularios,
-  pb:'Plataforma para crear formularios públicos (inscripciones, encuestas, votaciones) cuyas respuestas llegan solas a Google Sheets. Pensada para organismos que necesitan datos validados y un voto por persona, como alternativa a Google Forms, con una premisa: la información siempre queda del lado del usuario.',
-  pts:['Nació de un caso real: una votación masiva, de más de 8.000 votos diarios, que Google Forms bloqueaba por pedir datos personales.','Las respuestas se escriben en la planilla de la propia organización; cuando un formulario cierra y todo está respaldado, la app puede depurar su copia.','Multi-organización, constructor con 11 tipos de pregunta (incluido DNI), reordenamiento arrastrando y bloques predefinidos.','Antifraude: límite de envíos por conexión, tiempo mínimo de llenado, campo trampa y captcha.'],
-  hl:[['Ninguna respuesta se pierde','Se guarda primero en MySQL y un job (Solid Queue) la envía a Sheets en lotes de hasta 500 filas, con reintentos.'],['Un voto por persona, sin guardar el DNI','El control de repetidos usa una huella HMAC del dato, no el valor en texto plano.'],['Planillas seguras y estables','Columnas con clave fija por pregunta y protección contra inyección de fórmulas.']],
-  tg:['Ruby on Rails','Hotwire','MySQL','Google Sheets API','Solid Queue','Turnstile','Kamal'],url:'https://github.com/juanma-dls/formularios_app'}
-];
-document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case" style="--c:${c.c}">
- <div class="txt">
-  <p class="meta"><span class="chip">${esc(c.ctx)}</span>${c.st?`<span class="chip n">${esc(c.st)}</span>`:''}</p>
-  <h3>${esc(c.n)}</h3>
-  <p class="pb">${esc(c.pb)}</p>
-  <ul class="pts">${c.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
- </div>
- <div class="side">
-  <div class="ill">${c.ill()}</div>
-  <div class="sheet">
-   <h4>Decisiones técnicas</h4>
-   <ul class="hl">${c.hl.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('')}</ul>
-   <div class="tags">${c.tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
-   ${c.url?`<a class="lnk" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Ver repositorio →</a>`:'<p class="priv">Código privado</p>'}
-  </div>
- </div>
-</article>`).join('');
-
 const jobs=[
- {c:'var(--y)',co:'FTA Tickets',rl:'Desarrollador FullStack (SSR)',w:'Feb 2026 – Actualidad',now:1,pl:'Remoto · Mendoza',bz:'Marketplace de reventa de entradas en América Latina.',
-  b:['Integraciones con marketplaces internacionales de reventa de entradas mediante sus APIs REST, en Ruby on Rails.','Nuevas funcionalidades y evolución de módulos, definiendo con el equipo las soluciones técnicas.','Análisis y resolución de incidencias en producción para asegurar la estabilidad de la plataforma.'],
-  tg:['Ruby on Rails','APIs REST']},
- {c:'var(--t)',co:'Vitolen S.A.',rl:'Desarrollador FullStack',w:'Abr 2023 – Feb 2026',pl:'Remoto · Santa Fe',bz:'Sistema de gestión integrado con otros sistemas de la empresa.',
-  b:['Integración entre sistemas con mensajería basada en eventos sobre Kafka.','Colas de procesos con Redis para tareas pesadas, como exportaciones masivas de tablas muy grandes.','Backend en Ruby on Rails y microservicios en NestJS y TypeScript; frontend en React y TypeScript.','Mantenimiento de servidores y pipelines de CI/CD; revisiones de código y mentoría a desarrolladores junior.'],
+ {c:'var(--y)',co:'FTA Tickets',now:1,
+  es:{rl:'Desarrollador FullStack (SSR)',w:'Feb 2026 – Actualidad',pl:'Remoto · Mendoza',bz:'Marketplace de reventa de entradas en América Latina.',
+   b:['Integraciones con marketplaces internacionales de reventa de entradas mediante sus APIs REST, en Ruby on Rails.','Nuevas funcionalidades y evolución de módulos, definiendo con el equipo las soluciones técnicas.','Análisis y resolución de incidencias en producción para asegurar la estabilidad de la plataforma.']},
+  en:{rl:'Full Stack Developer (Mid-level)',w:'Feb 2026 – Present',pl:'Remote · Mendoza',bz:'Ticket resale marketplace across Latin America.',
+   b:['Integrations with international ticket resale marketplaces through their REST APIs, built in Ruby on Rails.','New features and module improvements, defining technical solutions together with the team.','Investigating and fixing production incidents to keep the platform stable.']},
+  tg:['Ruby on Rails','REST APIs']},
+ {c:'var(--t)',co:'Vitolen S.A.',
+  es:{rl:'Desarrollador FullStack',w:'Abr 2023 – Feb 2026',pl:'Remoto · Santa Fe',bz:'Sistema de gestión integrado con otros sistemas de la empresa.',
+   b:['Integración entre sistemas con mensajería basada en eventos sobre Kafka.','Colas de procesos con Redis para tareas pesadas, como exportaciones masivas de tablas muy grandes.','Backend en Ruby on Rails y microservicios en NestJS y TypeScript; frontend en React y TypeScript.','Mantenimiento de servidores y pipelines de CI/CD; revisiones de código y mentoría a desarrolladores junior.']},
+  en:{rl:'Full Stack Developer',w:'Apr 2023 – Feb 2026',pl:'Remote · Santa Fe',bz:'Management system integrated with the company’s other systems.',
+   b:['System integration through event-driven messaging on Kafka.','Redis job queues for heavy tasks, such as bulk exports of very large tables.','Backend in Ruby on Rails and microservices in NestJS and TypeScript; frontend in React and TypeScript.','Server and CI/CD pipeline maintenance; code reviews and mentoring of junior developers.']},
   tg:['Ruby on Rails','React','TypeScript','Kafka','Redis','NestJS','CI/CD']},
- {c:'var(--v)',co:'Municipalidad de Maipú',rl:'Solution Architect (consultoría)',w:'Feb 2025 – Jul 2025',pl:'Mendoza',bz:'',
-  b:['Liderazgo de nuevos desarrollos desde la definición hasta la implementación, coordinando tareas y plazos.','Mentoría y acompañamiento técnico a desarrolladores recién incorporados.','Gestión de repositorios en GitLab y flujo de trabajo Kanban.'],
-  tg:['Liderazgo técnico','GitLab','Kanban']},
- {c:'var(--o)',co:'Municipalidad de Maipú',rl:'Desarrollador FullStack',w:'Mar 2022 – Abr 2023',pl:'Mendoza',bz:'',
-  b:['Nuevas funcionalidades en el sistema interno para agilizar procesos administrativos.','Diseño de interfaces con HTML5, CSS y Bootstrap.','Creación y mantenimiento de repositorios en GitLab para el desarrollo en paralelo.'],
+ {c:'var(--v)',co:'Municipalidad de Maipú',
+  es:{rl:'Solution Architect (consultoría)',w:'Feb 2025 – Jul 2025',pl:'Mendoza',bz:'',
+   b:['Liderazgo de nuevos desarrollos desde la definición hasta la implementación, coordinando tareas y plazos.','Mentoría y acompañamiento técnico a desarrolladores recién incorporados.','Gestión de repositorios en GitLab y flujo de trabajo Kanban.']},
+  en:{rl:'Solution Architect (consulting)',w:'Feb 2025 – Jul 2025',pl:'Mendoza',bz:'Municipality of Maipú, Mendoza.',
+   b:['Led new projects from definition to implementation, coordinating tasks and deadlines.','Mentoring and technical guidance for newly hired developers.','GitLab repository management and Kanban workflow.']},
+  tg:{es:['Liderazgo técnico','GitLab','Kanban'],en:['Technical leadership','GitLab','Kanban']}},
+ {c:'var(--o)',co:'Municipalidad de Maipú',
+  es:{rl:'Desarrollador FullStack',w:'Mar 2022 – Abr 2023',pl:'Mendoza',bz:'',
+   b:['Nuevas funcionalidades en el sistema interno para agilizar procesos administrativos.','Diseño de interfaces con HTML5, CSS y Bootstrap.','Creación y mantenimiento de repositorios en GitLab para el desarrollo en paralelo.']},
+  en:{rl:'Full Stack Developer',w:'Mar 2022 – Apr 2023',pl:'Mendoza',bz:'Municipality of Maipú, Mendoza.',
+   b:['New features in the internal system to streamline administrative processes.','Interface design with HTML5, CSS and Bootstrap.','Setting up and maintaining GitLab repositories for parallel development.']},
   tg:['HTML5','CSS','Bootstrap','GitLab']}
 ];
-document.getElementById('xp').innerHTML=jobs.map(j=>`<article class="job" style="--c:${j.c}">
- <div class="when">${esc(j.w)}<br>${esc(j.pl)}${j.now?'<br><span class="now">Actual</span>':''}</div>
- <div><h3>${esc(j.co)}</h3><p class="rl">${esc(j.rl)}</p>${j.bz?`<p class="bz">${esc(j.bz)}</p>`:''}
- <ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
- <div class="tags">${j.tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>
-</article>`).join('');
-const skills=[
- ['Backend','var(--y)',['Ruby on Rails','Ruby','Node.js','TypeScript','APIs REST','JWT','NestJS']],
- ['Integraciones y procesos','var(--g)',['Kafka','Redis','Jobs en segundo plano','Google Sheets API']],
- ['Frontend','var(--o)',['React','TypeScript','Hotwire','Tailwind','Bootstrap','Leaflet','PWA']],
- ['Datos y ORM','var(--t)',['MySQL','PostgreSQL','SQL Server','MongoDB','Prisma','TypeORM']],
- ['Infraestructura y calidad','var(--v)',['Docker','Kamal','CI/CD','GitLab','AWS (básico)','RSpec','Jest']]
+
+const cases=[
+ {c:'var(--o)',ill:illReclamos,url:'',tg:['Ruby on Rails','React','TypeScript','Leaflet','Tailwind','MySQL','PWA','Docker'],
+  es:{n:'Reclamos Vía Pública',ctx:'Municipalidad de Maipú',st:'Freelance · En producción',
+   pb:'Plataforma que usan a diario más de 25 usuarios municipales para gestionar los reclamos de vía pública de los vecinos, desde que se cargan en la calle hasta que el área correspondiente los resuelve.',
+   pts:['Carga con foto y ubicación en mapa; la delegación responsable se asigna sola según dónde está el reclamo.','Flujo de estados (Nuevo → Inspección → Cuadrilla → Reparación → Resuelto) con historial completo y observaciones.','Derivación a áreas municipales, niveles de urgencia y fichas imprimibles de cada caso.','Permisos por rol (administrador, controlador, cargador): cada usuario ve solo los módulos y reclamos que le corresponden.'],
+   hl:[['PWA con notificaciones push','Avisa a los involucrados cada vez que un reclamo cambia de estado.'],['Asignación geográfica automática','Se calcula en el servidor al guardar, nunca viene del cliente.'],['API optimizada y consistente','Sin consultas N+1, y con transacciones que mantienen cada reclamo en sintonía con su historial.']]},
+  en:{n:'Public Works Requests',ctx:'Municipality of Maipú',st:'Freelance · In production',
+   pb:'A platform used daily by 25+ municipal staff to manage residents’ reports about streets and public spaces, from the moment they are logged in the field until the right department resolves them.',
+   pts:['Reports with a photo and a map location; the responsible district office is assigned automatically based on where the issue is.','Status workflow (New → Inspection → Crew → Repair → Resolved) with a full history and notes.','Routing to municipal departments, urgency levels and printable case sheets.','Role-based permissions (admin, supervisor, data entry): each user only sees the modules and reports that apply to them.'],
+   hl:[['PWA with push notifications','Notifies everyone involved whenever a report changes status.'],['Automatic geographic assignment','Computed on the server when saving, never sent by the client.'],['Fast, consistent API','No N+1 queries, and transactions that keep each report in sync with its history.']]}},
+ {c:'var(--t)',ill:illEscuelas,url:'',tg:['Rails 8.1','Hotwire','Bootstrap 5','MySQL 8','LDAP','Docker','CI/CD'],
+  es:{n:'Escuelas de Verano',ctx:'Municipalidad de Maipú',st:'Freelance',
+   pb:'Preinscripción online a las escuelas de verano de los polideportivos municipales, con cupos por sede y un panel para revisar cada solicitud. Reemplazó un sistema legacy en PHP que aceptaba preinscripciones por encima del cupo real.',
+   pts:['Migración a Ruby on Rails con un modelo de datos nuevo: cupos por edad y por deporte conviven en un mismo polideportivo.','Formulario público con varios chicos por responsable, grupo asignado según la edad, control de DNI duplicados y captcha.','Panel administrativo con acceso por LDAP: sedes, tarifas, grupos, aprobación de preinscripciones e historial de cada familia.','Catálogos de localidades y barrios alineados con el CRM municipal, listos para exportar.'],
+   hl:[['Cupos sin sobreventa','El lugar se valida con bloqueo al enviar: dos familias no pueden quedarse con el último.'],['Antibots','Captcha de Cloudflare Turnstile obligatorio en producción.'],['Plazo de 30 minutos','Cada preinscripción tiene un tiempo límite para no retener cupos sin usar.']]},
+  en:{n:'Summer Schools',ctx:'Municipality of Maipú',st:'Freelance',
+   pb:'Online pre-registration for summer schools at municipal sports centers, with spots per venue and an admin panel to review every application. It replaced a legacy PHP system that accepted registrations beyond the real capacity.',
+   pts:['Migration to Ruby on Rails with a new data model: age-based and sport-based spots can coexist at the same venue.','Public form with several children per guardian, age-based group assignment, duplicate ID checks and captcha.','Admin panel with LDAP sign-in: venues, fees, groups, application approval and each family’s history.','Location and neighborhood catalogs aligned with the municipal CRM, ready to export.'],
+   hl:[['No overbooking','Availability is checked with a row lock on submit: two families can never take the last spot.'],['Bot protection','Cloudflare Turnstile captcha required in production.'],['30-minute window','Each application has a time limit so unused spots are not held.']]}},
+ {c:'var(--v)',ill:illTerritorio,url:'',tg:['Ruby on Rails','React 19','TypeScript','Leaflet','Tailwind','MySQL','RSpec','PWA'],
+  es:{n:'Territorio',ctx:'Proyecto freelance',st:'',
+   pb:'Aplicación de gestión territorial que reemplaza planillas en papel: equipos en la calle registran contactos, sus necesidades y las demandas de los vecinos, y coordinación les hace seguimiento.',
+   pts:['Demandas vecinales con prioridad, derivación, estados y registro de cada movimiento.','Orden de atención automático: primero las vencidas (15 días sin movimiento), después por prioridad y antigüedad.','Planillas digitales por campaña, con campos configurables y numeración anual.','Acceso por invitación y permisos por rol: cada uno ve lo suyo, los responsables a su equipo y coordinación todo.'],
+   hl:[['Campos dinámicos sin perder datos','Un campo existente no se borra ni cambia de tipo: solo se desactiva.'],['Numeración concurrente segura','Reintenta si dos planillas toman el mismo número a la vez.'],['Pensada para el celular','PWA con mapa y front en React 19.']]},
+  en:{n:'Territorio',ctx:'Freelance project',st:'',
+   pb:'A field management app that replaces paper sheets: street teams log contacts, their needs and residents’ requests, and coordinators follow up on them.',
+   pts:['Resident requests with priority, routing, statuses and a log of every change.','Automatic priority order: overdue first (15 days without activity), then by priority and age.','Digital sheets per campaign, with configurable fields and yearly numbering.','Invite-only access and role-based permissions: everyone sees their own work, team leads see their team, coordinators see everything.'],
+   hl:[['Dynamic fields without data loss','An existing field is never deleted or retyped: it is only deactivated.'],['Concurrency-safe numbering','Retries if two sheets claim the same number at the same time.'],['Built for mobile','PWA with maps and a React 19 frontend.']]}},
+ {c:'var(--g)',ill:illFormularios,url:'https://github.com/juanma-dls/formularios_app',tg:['Ruby on Rails','Hotwire','MySQL','Google Sheets API','Solid Queue','Turnstile','Kamal'],
+  es:{n:'Formularios',ctx:'Proyecto propio',st:'En desarrollo avanzado',
+   pb:'Plataforma para crear formularios públicos (inscripciones, encuestas, votaciones) cuyas respuestas llegan solas a Google Sheets. Pensada para organismos que necesitan datos validados y un voto por persona, como alternativa a Google Forms, con una premisa: la información siempre queda del lado del usuario.',
+   pts:['Nació de un caso real: una votación masiva, de más de 8.000 votos diarios, que Google Forms bloqueaba por pedir datos personales.','Las respuestas se escriben en la planilla de la propia organización; cuando un formulario cierra y todo está respaldado, la app puede depurar su copia.','Multi-organización, constructor con 11 tipos de pregunta (incluido DNI), reordenamiento arrastrando y bloques predefinidos.','Antifraude: límite de envíos por conexión, tiempo mínimo de llenado, campo trampa y captcha.'],
+   hl:[['Ninguna respuesta se pierde','Se guarda primero en MySQL y un job (Solid Queue) la envía a Sheets en lotes de hasta 500 filas, con reintentos.'],['Un voto por persona, sin guardar el DNI','El control de repetidos usa una huella HMAC del dato, no el valor en texto plano.'],['Planillas seguras y estables','Columnas con clave fija por pregunta y protección contra inyección de fórmulas.']]},
+  en:{n:'Forms',ctx:'Personal project',st:'Well advanced',
+   pb:'A platform to build public forms (registrations, surveys, votes) whose answers flow straight into Google Sheets. Built for organizations that need validated data and one vote per person, as an alternative to Google Forms, with one principle: the data always stays on the user’s side.',
+   pts:['Born from a real case: a large vote, with 8,000+ votes a day, that Google Forms kept blocking because it asked for personal data.','Answers are written to the organization’s own spreadsheet; once a form closes and everything is backed up, the app can purge its copy.','Multi-organization, a form builder with 11 question types (including national ID), drag-and-drop ordering and preset blocks.','Anti-fraud: per-connection rate limits, minimum fill time, honeypot field and captcha.'],
+   hl:[['No answer is ever lost','Saved first in MySQL, then a job (Solid Queue) sends it to Sheets in batches of up to 500 rows, with retries.'],['One vote per person, without storing the ID','Duplicate checks use an HMAC fingerprint of the value, never the plain text.'],['Safe, stable spreadsheets','Fixed column keys per question and protection against formula injection.']]}}
 ];
+
+const skills=[
+ [{es:'Backend',en:'Backend'},'var(--y)',['Ruby on Rails','Ruby','Node.js','TypeScript','APIs REST','JWT','NestJS']],
+ [{es:'Integraciones y procesos',en:'Integrations and queues'},'var(--g)',[{es:'Kafka',en:'Kafka'},'Redis',{es:'Jobs en segundo plano',en:'Background jobs'},'Google Sheets API']],
+ [{es:'Frontend',en:'Frontend'},'var(--o)',['React','TypeScript','Hotwire','Tailwind','Bootstrap','Leaflet','PWA']],
+ [{es:'Datos y ORM',en:'Data and ORM'},'var(--t)',['MySQL','PostgreSQL','SQL Server','MongoDB','Prisma','TypeORM']],
+ [{es:'Infraestructura y calidad',en:'Infrastructure and quality'},'var(--v)',['Docker','Kamal','CI/CD','GitLab',{es:'AWS (básico)',en:'AWS (basic)'},'RSpec','Jest']]
+];
+const tr=(v,l)=>typeof v==='string'?v:v[l];
+
 const dec=a=>a.map(n=>String.fromCharCode(n-7)).join('');
 const EM=[[113,124,104,117,116,104,107,115,122,61],[110,116,104,112,115,53,106,118,116]],WA=[60,59,64,57,61,56,60,59,60,63,59,57,64];
-document.getElementById('emb').addEventListener('click',()=>{const m=dec(EM[0])+'@'+dec(EM[1]);document.getElementById('em').textContent=m;document.getElementById('emr').innerHTML='<a class="mini" id="ema">Escribir</a><button class="mini" type="button" data-copy="">Copiar</button>';const a=document.getElementById('ema');a.href='mailto:'+m;document.querySelector('#emr [data-copy]').dataset.copy=m});
-document.getElementById('wab').addEventListener('click',()=>{const a=document.createElement('a');a.href='https://wa.me/'+dec(WA);a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const old=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='¡Copiado!'}catch(_){b.textContent='No se pudo copiar'}setTimeout(()=>{b.textContent=old},1600)});
-document.getElementById('skills').innerHTML=skills.map(([h,c,xs])=>`<div class="sk" style="--c:${c}"><h4>${esc(h)}</h4><div class="tags">${xs.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>`).join('');
+let lang='es';
+
+const render=l=>{
+ lang=l;const U=UI[l],L=IL[l];
+ document.documentElement.lang=l;document.title=U.title;
+ document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(U[k]!=null)el.textContent=U[k]});
+ document.getElementById('diag').setAttribute('aria-label',U.diag);
+ const lg=document.getElementById('lg');lg.textContent=U.lg;lg.setAttribute('aria-label',U.lgl);
+ document.getElementById('emr').innerHTML=`<button class="mini" type="button" id="emb">${esc(U.c_show)}</button>`;
+ document.getElementById('xp').innerHTML=jobs.map(j=>{const d=j[l],tg=Array.isArray(j.tg)?j.tg:j.tg[l];return `<article class="job" style="--c:${j.c}">
+ <div class="when">${esc(d.w)}<br>${esc(d.pl)}${j.now?`<br><span class="now">${esc(U.now)}</span>`:''}</div>
+ <div><h3>${esc(j.co)}</h3><p class="rl">${esc(d.rl)}</p>${d.bz?`<p class="bz">${esc(d.bz)}</p>`:''}
+ <ul>${d.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <div class="tags">${tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>
+</article>`}).join('');
+ document.getElementById('cases').innerHTML=cases.map(c=>{const d=c[l];return `<article class="case" style="--c:${c.c}">
+ <div class="txt">
+  <p class="meta"><span class="chip">${esc(d.ctx)}</span>${d.st?`<span class="chip n">${esc(d.st)}</span>`:''}</p>
+  <h3>${esc(d.n)}</h3>
+  <p class="pb">${esc(d.pb)}</p>
+  <ul class="pts">${d.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+ </div>
+ <div class="side">
+  <div class="ill">${c.ill(L)}</div>
+  <div class="sheet">
+   <h4>${esc(U.tech)}</h4>
+   <ul class="hl">${d.hl.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('')}</ul>
+   <div class="tags">${c.tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>
+   ${c.url?`<a class="lnk" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(U.repo)}</a>`:`<p class="priv">${esc(U.priv)}</p>`}
+  </div>
+ </div>
+</article>`}).join('');
+ document.getElementById('skills').innerHTML=skills.map(([h,c,xs])=>`<div class="sk" style="--c:${c}"><h4>${esc(tr(h,l))}</h4><div class="tags">${xs.map(x=>`<span class="tag">${esc(tr(x,l))}</span>`).join('')}</div></div>`).join('');
+};
+
+let saved=null;try{saved=localStorage.getItem('lang')}catch(_){}
+const nav0=(navigator.language||'es').toLowerCase();
+render(saved==='es'||saved==='en'?saved:(nav0.startsWith('es')?'es':'en'));
+
+document.getElementById('lg').addEventListener('click',()=>{const n=lang==='es'?'en':'es';try{localStorage.setItem('lang',n)}catch(_){}render(n)});
+document.addEventListener('click',async e=>{
+ if(e.target.closest('#emb')){const U=UI[lang];const m=dec(EM[0])+'@'+dec(EM[1]);document.getElementById('em').textContent=m;document.getElementById('emr').innerHTML=`<a class="mini" id="ema">${esc(U.write)}</a><button class="mini" type="button" data-copy="">${esc(U.copy)}</button>`;document.getElementById('ema').href='mailto:'+m;document.querySelector('#emr [data-copy]').dataset.copy=m;return}
+ if(e.target.closest('#wab')){const a=document.createElement('a');a.href='https://wa.me/'+dec(WA);a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove();return}
+ const b=e.target.closest('[data-copy]');if(!b)return;const U=UI[lang],old=b.textContent;
+ try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=U.copied}catch(_){b.textContent=U.nocopy}setTimeout(()=>{b.textContent=old},1600);
+});
 }
 </script>
 </body>
