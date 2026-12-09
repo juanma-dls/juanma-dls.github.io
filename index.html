@@ -122,6 +122,8 @@ nav .lg{font:inherit;font-weight:800;font-size:13.5px;min-width:44px;min-height:
 .job ul{margin:0 0 14px;padding:0;list-style:none}
 .job li{position:relative;padding-left:20px;margin:7px 0;max-width:70ch}
 .job li::before{content:"";position:absolute;left:2px;top:.68em;width:8px;height:2px;background:var(--c)}
+.job .kp{display:inline-flex;align-items:center;gap:12px;margin:2px 0 12px;padding:8px 16px 8px 10px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.job .kp b{font-size:26px;font-weight:800;line-height:1;color:var(--c);min-width:44px;text-align:center}.job .kp span{font-size:14.5px;font-weight:600;max-width:40ch}
 .edu{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
 .edu div{flex:1 1 260px;background:var(--pl);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
 .edu b{display:block}.edu span{color:var(--mu);font-size:14.5px}
@@ -145,6 +147,9 @@ nav .lg{font:inherit;font-weight:800;font-size:13.5px;min-width:44px;min-height:
 .chip.n{background:var(--pl2);color:var(--mu)}
 .case h3{font-size:clamp(26px,2.8vw,34px);line-height:1.08;font-weight:800;margin:0 0 14px;letter-spacing:-.015em}
 .case .pb{font-size:17.5px;margin:0 0 18px;max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:0 0 20px;max-width:440px}
+.kpis div{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid color-mix(in srgb,var(--c) 35%,var(--ln))}
+.kpis b{display:block;font-size:clamp(28px,3vw,36px);line-height:1.05;font-weight:800;color:var(--c)}.kpis span{font-size:14px;color:var(--mu);font-weight:600}
 .case ul.pts{margin:0 0 4px;padding:0;list-style:none}
 .case .pts li{position:relative;padding-left:24px;margin:9px 0;max-width:62ch}
 .case .pts li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:3px;background:var(--c)}
@@ -321,21 +326,23 @@ const illFormularios=L=>`<svg viewBox="0 0 420 220" aria-hidden="true"><rect wid
 const jobs=[
  {c:'var(--y)',co:'FTA Tickets',now:1,
   es:{rl:'Desarrollador FullStack (SSR)',w:'Feb 2026 – Actualidad',pl:'Remoto · Mendoza',bz:'Marketplace de reventa de entradas en América Latina.',
-   b:['Integraciones con marketplaces internacionales de reventa de entradas mediante sus APIs REST, en Ruby on Rails.','Nuevas funcionalidades y evolución de módulos, definiendo con el equipo las soluciones técnicas.','Análisis y resolución de incidencias en producción para asegurar la estabilidad de la plataforma.']},
+   b:['Integraciones con marketplaces internacionales de reventa de entradas mediante sus APIs REST, en Ruby on Rails.','Mejoras visuales y de experiencia de usuario en la plataforma, junto con nuevas funcionalidades definidas con el equipo.','Análisis y resolución de incidencias en producción para asegurar la estabilidad de la plataforma.']},
   en:{rl:'Full Stack Developer (Mid-level)',w:'Feb 2026 – Present',pl:'Remote · Mendoza',bz:'Ticket resale marketplace across Latin America.',
-   b:['Integrations with international ticket resale marketplaces through their REST APIs, built in Ruby on Rails.','New features and module improvements, defining technical solutions together with the team.','Investigating and fixing production incidents to keep the platform stable.']},
-  tg:['Ruby on Rails','REST APIs']},
+   b:['Integrations with international ticket resale marketplaces through their REST APIs, in Ruby on Rails.','Visual and user experience improvements across the platform, along with new features defined with the team.','Investigating and fixing production incidents to keep the platform stable.']},
+  kp:{n:'+5',es:'marketplaces internacionales integrados, con gran volumen de ventas',en:'international marketplaces integrated, driving a large volume of sales'},
+  tg:['Ruby on Rails','REST APIs','Frontend']},
  {c:'var(--t)',co:'Vitolen S.A.',
-  es:{rl:'Desarrollador FullStack',w:'Abr 2023 – Feb 2026',pl:'Remoto · Santa Fe',bz:'Sistema de gestión integrado con otros sistemas de la empresa.',
-   b:['Integración entre sistemas con mensajería basada en eventos sobre Kafka.','Colas de procesos con Redis para tareas pesadas, como exportaciones masivas de tablas muy grandes.','Backend en Ruby on Rails y microservicios en NestJS y TypeScript; frontend en React y TypeScript.','Mantenimiento de servidores y pipelines de CI/CD; revisiones de código y mentoría a desarrolladores junior.']},
-  en:{rl:'Full Stack Developer',w:'Apr 2023 – Feb 2026',pl:'Remote · Santa Fe',bz:'Management system integrated with the company’s other systems.',
-   b:['System integration through event-driven messaging on Kafka.','Redis job queues for heavy tasks, such as bulk exports of very large tables.','Backend in Ruby on Rails and microservices in NestJS and TypeScript; frontend in React and TypeScript.','Server and CI/CD pipeline maintenance; code reviews and mentoring of junior developers.']},
+  es:{rl:'Desarrollador FullStack',w:'Abr 2023 – Feb 2026',pl:'Remoto · Santa Fe',bz:'Sistema de gestión de una empresa del rubro óptico.',
+   b:['Integración con otros sistemas mediante mensajería de eventos en Kafka, para las consultas de materiales de lentes.','Exportaciones de grandes volúmenes movidas a colas en segundo plano con Redis, para que los usuarios sigan trabajando mientras se generan.','Nuevas funcionalidades y mejoras en distintos módulos que facilitaron el trabajo diario de la empresa.','Backend en Ruby on Rails y microservicios en NestJS y TypeScript; frontend en React y TypeScript.','Mantenimiento de servidores y CI/CD; revisiones de código y mentoría a desarrolladores junior.']},
+  en:{rl:'Full Stack Developer',w:'Apr 2023 – Feb 2026',pl:'Remote · Santa Fe',bz:'Management system for an optical lens company.',
+   b:['Integration with other systems through event-driven messaging on Kafka, powering lens material lookups.','Moved large-volume exports to Redis background queues, so users keep working while files are generated.','New features and improvements across several modules that made the company’s day-to-day work easier.','Backend in Ruby on Rails and microservices in NestJS and TypeScript; frontend in React and TypeScript.','Server and CI/CD maintenance; code reviews and mentoring of junior developers.']},
   tg:['Ruby on Rails','React','TypeScript','Kafka','Redis','NestJS','CI/CD']},
  {c:'var(--v)',co:'Municipalidad de Maipú',
   es:{rl:'Solution Architect (consultoría)',w:'Feb 2025 – Jul 2025',pl:'Mendoza',bz:'',
-   b:['Liderazgo de nuevos desarrollos desde la definición hasta la implementación, coordinando tareas y plazos.','Mentoría y acompañamiento técnico a desarrolladores recién incorporados.','Gestión de repositorios en GitLab y flujo de trabajo Kanban.']},
+   b:['Lideré un equipo de 3 desarrolladores que construyó de punta a punta la primera versión de las inscripciones a las Escuelas de Verano.','Al terminar sus contratos, quedé como responsable de todo el proyecto.','Mentoría y acompañamiento técnico a los desarrolladores recién incorporados, con GitLab y flujo de trabajo Kanban.']},
   en:{rl:'Solution Architect (consulting)',w:'Feb 2025 – Jul 2025',pl:'Mendoza',bz:'Municipality of Maipú, Mendoza.',
-   b:['Led new projects from definition to implementation, coordinating tasks and deadlines.','Mentoring and technical guidance for newly hired developers.','GitLab repository management and Kanban workflow.']},
+   b:['Led a team of 3 developers that built the first version of the Summer Schools registration system end to end.','When their contracts ended, I took full ownership of the project.','Mentoring and technical guidance for the newly hired developers, using GitLab and a Kanban workflow.']},
+  kp:{n:'3',es:'desarrolladores liderados en la primera versión de Escuelas de Verano',en:'developers led on the first version of Summer Schools'},
   tg:{es:['Liderazgo técnico','GitLab','Kanban'],en:['Technical leadership','GitLab','Kanban']}},
  {c:'var(--o)',co:'Municipalidad de Maipú',
   es:{rl:'Desarrollador FullStack',w:'Mar 2022 – Abr 2023',pl:'Mendoza',bz:'',
@@ -346,7 +353,7 @@ const jobs=[
 ];
 
 const cases=[
- {c:'var(--o)',ill:illReclamos,url:'',tg:['Ruby on Rails','React','TypeScript','Leaflet','Tailwind','MySQL','PWA','Docker'],
+ {c:'var(--o)',ill:illReclamos,url:'',kp:[{n:'+100',es:'reclamos gestionados',en:'requests handled'},{n:'+25',es:'usuarios municipales a diario',en:'municipal staff using it daily'}],tg:['Ruby on Rails','React','TypeScript','Leaflet','Tailwind','MySQL','PWA','Docker'],
   es:{n:'Reclamos Vía Pública',ctx:'Municipalidad de Maipú',st:'Freelance · En producción',
    pb:'Plataforma que usan a diario más de 25 usuarios municipales para gestionar los reclamos de vía pública de los vecinos, desde que se cargan en la calle hasta que el área correspondiente los resuelve.',
    pts:['Carga con foto y ubicación en mapa; la delegación responsable se asigna sola según dónde está el reclamo.','Flujo de estados (Nuevo → Inspección → Cuadrilla → Reparación → Resuelto) con historial completo y observaciones.','Derivación a áreas municipales, niveles de urgencia y fichas imprimibles de cada caso.','Permisos por rol (administrador, controlador, cargador): cada usuario ve solo los módulos y reclamos que le corresponden.'],
@@ -355,7 +362,7 @@ const cases=[
    pb:'A platform used daily by 25+ municipal staff to manage residents’ reports about streets and public spaces, from the moment they are logged in the field until the right department resolves them.',
    pts:['Reports with a photo and a map location; the responsible district office is assigned automatically based on where the issue is.','Status workflow (New → Inspection → Crew → Repair → Resolved) with a full history and notes.','Routing to municipal departments, urgency levels and printable case sheets.','Role-based permissions (admin, supervisor, data entry): each user only sees the modules and reports that apply to them.'],
    hl:[['PWA with push notifications','Notifies everyone involved whenever a report changes status.'],['Automatic geographic assignment','Computed on the server when saving, never sent by the client.'],['Fast, consistent API','No N+1 queries, and transactions that keep each report in sync with its history.']]}},
- {c:'var(--t)',ill:illEscuelas,url:'',tg:['Rails 8.1','Hotwire','Bootstrap 5','MySQL 8','LDAP','Docker','CI/CD'],
+ {c:'var(--t)',ill:illEscuelas,url:'',kp:[{n:{es:'+1.500',en:'1,500+'},es:'preinscripciones recibidas',en:'registrations received'},{n:'8',es:'polideportivos',en:'sports centers'}],tg:['Rails 8.1','Hotwire','Bootstrap 5','MySQL 8','LDAP','Docker','CI/CD'],
   es:{n:'Escuelas de Verano',ctx:'Municipalidad de Maipú',st:'Freelance',
    pb:'Preinscripción online a las escuelas de verano de los polideportivos municipales, con cupos por sede y un panel para revisar cada solicitud. Reemplazó un sistema legacy en PHP que aceptaba preinscripciones por encima del cupo real.',
    pts:['Migración a Ruby on Rails con un modelo de datos nuevo: cupos por edad y por deporte conviven en un mismo polideportivo.','Formulario público con varios chicos por responsable, grupo asignado según la edad, control de DNI duplicados y captcha.','Panel administrativo con acceso por LDAP: sedes, tarifas, grupos, aprobación de preinscripciones e historial de cada familia.','Catálogos de localidades y barrios alineados con el CRM municipal, listos para exportar.'],
@@ -365,15 +372,15 @@ const cases=[
    pts:['Migration to Ruby on Rails with a new data model: age-based and sport-based spots can coexist at the same venue.','Public form with several children per guardian, age-based group assignment, duplicate ID checks and captcha.','Admin panel with LDAP sign-in: venues, fees, groups, application approval and each family’s history.','Location and neighborhood catalogs aligned with the municipal CRM, ready to export.'],
    hl:[['No overbooking','Availability is checked with a row lock on submit: two families can never take the last spot.'],['Bot protection','Cloudflare Turnstile captcha required in production.'],['30-minute window','Each application has a time limit so unused spots are not held.']]}},
  {c:'var(--v)',ill:illTerritorio,url:'',tg:['Ruby on Rails','React 19','TypeScript','Leaflet','Tailwind','MySQL','RSpec','PWA'],
-  es:{n:'Territorio',ctx:'Proyecto freelance',st:'',
-   pb:'Aplicación de gestión territorial que reemplaza planillas en papel: equipos en la calle registran contactos, sus necesidades y las demandas de los vecinos, y coordinación les hace seguimiento.',
+  es:{n:'Territorio',ctx:'Proyecto freelance',st:'En producción desde diciembre 2026',
+   pb:'Aplicación de gestión territorial que reemplaza planillas en papel: equipos en la calle registran contactos, sus necesidades y las demandas de los vecinos, y coordinación les hace seguimiento. Salió a producción este mes y el cliente está a cargo de la implementación.',
    pts:['Demandas vecinales con prioridad, derivación, estados y registro de cada movimiento.','Orden de atención automático: primero las vencidas (15 días sin movimiento), después por prioridad y antigüedad.','Planillas digitales por campaña, con campos configurables y numeración anual.','Acceso por invitación y permisos por rol: cada uno ve lo suyo, los responsables a su equipo y coordinación todo.'],
    hl:[['Campos dinámicos sin perder datos','Un campo existente no se borra ni cambia de tipo: solo se desactiva.'],['Numeración concurrente segura','Reintenta si dos planillas toman el mismo número a la vez.'],['Pensada para el celular','PWA con mapa y front en React 19.']]},
-  en:{n:'Territorio',ctx:'Freelance project',st:'',
-   pb:'A field management app that replaces paper sheets: street teams log contacts, their needs and residents’ requests, and coordinators follow up on them.',
+  en:{n:'Territorio',ctx:'Freelance project',st:'In production since December 2026',
+   pb:'A field management app that replaces paper sheets: street teams log contacts, their needs and residents’ requests, and coordinators follow up on them. It went live this month and the client is leading the rollout.',
    pts:['Resident requests with priority, routing, statuses and a log of every change.','Automatic priority order: overdue first (15 days without activity), then by priority and age.','Digital sheets per campaign, with configurable fields and yearly numbering.','Invite-only access and role-based permissions: everyone sees their own work, team leads see their team, coordinators see everything.'],
    hl:[['Dynamic fields without data loss','An existing field is never deleted or retyped: it is only deactivated.'],['Concurrency-safe numbering','Retries if two sheets claim the same number at the same time.'],['Built for mobile','PWA with maps and a React 19 frontend.']]}},
- {c:'var(--g)',ill:illFormularios,url:'https://github.com/juanma-dls/formularios_app',tg:['Ruby on Rails','Hotwire','MySQL','Google Sheets API','Solid Queue','Turnstile','Kamal'],
+ {c:'var(--g)',ill:illFormularios,url:'https://github.com/juanma-dls/formularios_app',kp:[{n:{es:'+8.000',en:'8,000+'},es:'votos diarios en el caso que le dio origen',en:'daily votes in the case that inspired it'}],tg:['Ruby on Rails','Hotwire','MySQL','Google Sheets API','Solid Queue','Turnstile','Kamal'],
   es:{n:'Formularios',ctx:'Proyecto propio',st:'En desarrollo avanzado',
    pb:'Plataforma para crear formularios públicos (inscripciones, encuestas, votaciones) cuyas respuestas llegan solas a Google Sheets. Pensada para organismos que necesitan datos validados y un voto por persona, como alternativa a Google Forms, con una premisa: la información siempre queda del lado del usuario.',
    pts:['Nació de un caso real: una votación masiva, de más de 8.000 votos diarios, que Google Forms bloqueaba por pedir datos personales.','Las respuestas se escriben en la planilla de la propia organización; cuando un formulario cierra y todo está respaldado, la app puede depurar su copia.','Multi-organización, constructor con 11 tipos de pregunta (incluido DNI), reordenamiento arrastrando y bloques predefinidos.','Antifraude: límite de envíos por conexión, tiempo mínimo de llenado, campo trampa y captcha.'],
@@ -406,7 +413,7 @@ const render=l=>{
  document.getElementById('emr').innerHTML=`<button class="mini" type="button" id="emb">${esc(U.c_show)}</button>`;
  document.getElementById('xp').innerHTML=jobs.map(j=>{const d=j[l],tg=Array.isArray(j.tg)?j.tg:j.tg[l];return `<article class="job" style="--c:${j.c}">
  <div class="when">${esc(d.w)}<br>${esc(d.pl)}${j.now?`<br><span class="now">${esc(U.now)}</span>`:''}</div>
- <div><h3>${esc(j.co)}</h3><p class="rl">${esc(d.rl)}</p>${d.bz?`<p class="bz">${esc(d.bz)}</p>`:''}
+ <div><h3>${esc(j.co)}</h3><p class="rl">${esc(d.rl)}</p>${d.bz?`<p class="bz">${esc(d.bz)}</p>`:''}${j.kp?`<p class="kp"><b>${esc(j.kp.n)}</b><span>${esc(j.kp[l])}</span></p>`:''}
  <ul>${d.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <div class="tags">${tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>
 </article>`}).join('');
@@ -415,6 +422,7 @@ const render=l=>{
   <p class="meta"><span class="chip">${esc(d.ctx)}</span>${d.st?`<span class="chip n">${esc(d.st)}</span>`:''}</p>
   <h3>${esc(d.n)}</h3>
   <p class="pb">${esc(d.pb)}</p>
+  ${c.kp?`<div class="kpis">${c.kp.map(k=>`<div><b>${esc(tr(k.n,l))}</b><span>${esc(k[l])}</span></div>`).join('')}</div>`:''}
   <ul class="pts">${d.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
  </div>
  <div class="side">
