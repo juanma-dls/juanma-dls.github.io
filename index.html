@@ -292,7 +292,7 @@ const skills=[
 const dec=a=>a.map(n=>String.fromCharCode(n-7)).join('');
 const EM=[[113,124,104,117,116,104,107,115,122,61],[110,116,104,112,115,53,106,118,116]],WA=[60,59,64,57,61,56,60,59,60,63,59,57,64];
 document.getElementById('emb').addEventListener('click',()=>{const m=dec(EM[0])+'@'+dec(EM[1]);document.getElementById('em').textContent=m;document.getElementById('emr').innerHTML='<a class="mini" id="ema">Escribir</a><button class="mini" type="button" data-copy="">Copiar</button>';const a=document.getElementById('ema');a.href='mailto:'+m;document.querySelector('#emr [data-copy]').dataset.copy=m});
-document.getElementById('wab').addEventListener('click',()=>{window.location.href='https://wa.me/'+dec(WA)});
+document.getElementById('wab').addEventListener('click',()=>{const a=document.createElement('a');a.href='https://wa.me/'+dec(WA);a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const old=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='¡Copiado!'}catch(_){b.textContent='No se pudo copiar'}setTimeout(()=>{b.textContent=old},1600)});
 document.getElementById('skills').innerHTML=skills.map(([h,c,xs])=>`<div class="sk" style="--c:${c}"><h4>${esc(h)}</h4><div class="tags">${xs.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>`).join('');
 }
