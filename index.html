@@ -124,6 +124,11 @@ nav .lg{font:inherit;font-weight:800;font-size:13.5px;min-width:44px;min-height:
 .job li::before{content:"";position:absolute;left:2px;top:.68em;width:8px;height:2px;background:var(--c)}
 .job .kp{display:inline-flex;align-items:center;gap:12px;margin:2px 0 12px;padding:8px 16px 8px 10px;border-radius:14px;background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
 .job .kp b{font-size:26px;font-weight:800;line-height:1;color:var(--c);min-width:44px;text-align:center}.job .kp span{font-size:14.5px;font-weight:600;max-width:40ch}
+.roles{display:grid;gap:4px;margin-top:6px}
+.role{position:relative;padding:14px 0 14px 22px;border-left:2px solid color-mix(in srgb,var(--c) 45%,var(--ln))}
+.role::before{content:"";position:absolute;left:-7px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--bg)}
+.role .rl{margin-bottom:8px}.role .rw{color:var(--mu);font-weight:500}
+.lnk.sm{min-height:36px;margin-top:8px;font-size:15px;color:var(--c);text-decoration:none;font-weight:700}
 .edu{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
 .edu div{flex:1 1 260px;background:var(--pl);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
 .edu b{display:block}.edu span{color:var(--mu);font-size:14.5px}
@@ -251,7 +256,7 @@ const UI={
   c_h:'Hablemos',c_p:'¿Tenés un proyecto, una vacante o un sistema que necesita crecer? Escribime por el medio que te quede más cómodo.',
   c_em:'Escribime por correo',c_show:'Mostrar email',c_wa:'Escribime directo',c_open:'Abrir WhatsApp',
   write:'Escribir',copy:'Copiar',copied:'¡Copiado!',nocopy:'No se pudo copiar',
-  now:'Actual',tech:'Decisiones técnicas',priv:'Código privado',repo:'Ver repositorio →',lg:'EN',lgl:'Switch to English',title:'Juan Manuel de los Santos · Software Developer'},
+  now:'Actual',seeproj:'Ver estos proyectos ↓',tech:'Decisiones técnicas',priv:'Código privado',repo:'Ver repositorio →',lg:'EN',lgl:'Switch to English',title:'Juan Manuel de los Santos · Software Developer'},
  en:{n_exp:'Experience',n_proj:'Projects',n_cta:"Let's talk",avail:'Available for new projects',
   lead:'4+ years designing and building web applications end to end, from the data model to deployment: clear business rules, reliable integrations and data that never gets lost.',
   b_exp:'See experience',b_talk:"Let's talk →",cap:'How I build systems: Rails monoliths with an API and a frontend',
@@ -266,7 +271,7 @@ const UI={
   c_h:"Let's talk",c_p:'Have a project, an opening or a system that needs to grow? Reach out however works best for you.',
   c_em:'Send me an email',c_show:'Show email',c_wa:'Message me directly',c_open:'Open WhatsApp',
   write:'Write',copy:'Copy',copied:'Copied!',nocopy:"Couldn't copy",
-  now:'Current',tech:'Technical decisions',priv:'Private code',repo:'View repository →',lg:'ES',lgl:'Cambiar a español',title:'Juan Manuel de los Santos · Software Developer'}
+  now:'Current',seeproj:'See these projects ↓',tech:'Technical decisions',priv:'Private code',repo:'View repository →',lg:'ES',lgl:'Cambiar a español',title:'Juan Manuel de los Santos · Software Developer'}
 };
 
 const IL={
@@ -338,18 +343,24 @@ const jobs=[
    b:['Integration with other systems through event-driven messaging on Kafka, powering lens material lookups.','Moved large-volume exports to Redis background queues, so users keep working while files are generated.','New features and improvements across several modules that made the company’s day-to-day work easier.','Backend in Ruby on Rails and microservices in NestJS and TypeScript; frontend in React and TypeScript.','Server and CI/CD maintenance; code reviews and mentoring of junior developers.']},
   tg:['Ruby on Rails','React','TypeScript','Kafka','Redis','NestJS','CI/CD']},
  {c:'var(--v)',co:'Municipalidad de Maipú',
-  es:{rl:'Solution Architect (consultoría)',w:'Feb 2025 – Jul 2025',pl:'Mendoza',bz:'',
-   b:['Lideré un equipo de 3 desarrolladores que construyó de punta a punta la primera versión de las inscripciones a las Escuelas de Verano.','Al terminar sus contratos, quedé como responsable de todo el proyecto.','Mentoría y acompañamiento técnico a los desarrolladores recién incorporados, con GitLab y flujo de trabajo Kanban.']},
-  en:{rl:'Solution Architect (consulting)',w:'Feb 2025 – Jul 2025',pl:'Mendoza',bz:'Municipality of Maipú, Mendoza.',
-   b:['Led a team of 3 developers that built the first version of the Summer Schools registration system end to end.','When their contracts ended, I took full ownership of the project.','Mentoring and technical guidance for the newly hired developers, using GitLab and a Kanban workflow.']},
-  kp:{n:'3',es:'desarrolladores liderados en la primera versión de Escuelas de Verano',en:'developers led on the first version of Summer Schools'},
-  tg:{es:['Liderazgo técnico','GitLab','Kanban'],en:['Technical leadership','GitLab','Kanban']}},
- {c:'var(--o)',co:'Municipalidad de Maipú',
-  es:{rl:'Desarrollador FullStack',w:'Mar 2022 – Abr 2023',pl:'Mendoza',bz:'',
-   b:['Nuevas funcionalidades en el sistema interno para agilizar procesos administrativos.','Diseño de interfaces con HTML5, CSS y Bootstrap.','Creación y mantenimiento de repositorios en GitLab para el desarrollo en paralelo.']},
-  en:{rl:'Full Stack Developer',w:'Mar 2022 – Apr 2023',pl:'Mendoza',bz:'Municipality of Maipú, Mendoza.',
-   b:['New features in the internal system to streamline administrative processes.','Interface design with HTML5, CSS and Bootstrap.','Setting up and maintaining GitLab repositories for parallel development.']},
-  tg:['HTML5','CSS','Bootstrap','GitLab']}
+  es:{w:'Mar 2022 – 2026',pl:'Mendoza',bz:'Tres etapas en el mismo organismo: desarrollador, Solution Architect y desarrollador freelance.'},
+  en:{w:'Mar 2022 – 2026',pl:'Mendoza',bz:'Municipality of Maipú, Mendoza. Three stages: developer, Solution Architect and freelance developer.'},
+  roles:[
+   {c:'var(--g)',
+    es:{rl:'Desarrollador FullStack freelance',w:'2026',b:['Desarrollo full stack del Sistema de Reclamos de Vía Pública: lo usan a diario más de 25 usuarios municipales y ya gestionó más de 100 reclamos.','Migración de las preinscripciones a Escuelas de Verano desde un sistema legacy en PHP a Ruby on Rails: más de 1.500 preinscripciones en 8 polideportivos, con control de cupos.']},
+    en:{rl:'Freelance Full Stack Developer',w:'2026',b:['Built the Public Works Requests system end to end: 25+ municipal staff use it daily and it has already handled 100+ requests.','Migrated Summer Schools registration from a legacy PHP system to Ruby on Rails: 1,500+ registrations across 8 sports centers, with capacity control.']},
+    kp:{n:'2',es:'sistemas en producción para el municipio',en:'systems in production for the municipality'},more:1,
+    tg:['Ruby on Rails','React','TypeScript','Hotwire','MySQL']},
+   {c:'var(--v)',
+    es:{rl:'Solution Architect (consultoría)',w:'Feb 2025 – Jul 2025',b:['Lideré un equipo de 3 desarrolladores que construyó de punta a punta la primera versión de las inscripciones a las Escuelas de Verano; al terminar sus contratos, quedé como responsable de todo el proyecto.','Mentoría y acompañamiento técnico a los desarrolladores recién incorporados, con GitLab y flujo de trabajo Kanban.']},
+    en:{rl:'Solution Architect (consulting)',w:'Feb 2025 – Jul 2025',b:['Led a team of 3 developers that built the first version of the Summer Schools registration system end to end; when their contracts ended, I took full ownership of the project.','Mentoring and technical guidance for the newly hired developers, using GitLab and a Kanban workflow.']},
+    kp:{n:'3',es:'desarrolladores liderados',en:'developers led'},
+    tg:{es:['Liderazgo técnico','GitLab','Kanban'],en:['Technical leadership','GitLab','Kanban']}},
+   {c:'var(--o)',
+    es:{rl:'Desarrollador FullStack',w:'Mar 2022 – Abr 2023',b:['Nuevas funcionalidades en el sistema interno para agilizar procesos administrativos.','Diseño de interfaces con HTML5, CSS y Bootstrap, y repositorios en GitLab para el desarrollo en paralelo.']},
+    en:{rl:'Full Stack Developer',w:'Mar 2022 – Apr 2023',b:['New features in the internal system to streamline administrative processes.','Interface design with HTML5, CSS and Bootstrap, and GitLab repositories for parallel development.']},
+    tg:['HTML5','CSS','Bootstrap','GitLab']}
+  ]}
 ];
 
 const cases=[
@@ -411,11 +422,13 @@ const render=l=>{
  document.getElementById('diag').setAttribute('aria-label',U.diag);
  const lg=document.getElementById('lg');lg.textContent=U.lg;lg.setAttribute('aria-label',U.lgl);
  document.getElementById('emr').innerHTML=`<button class="mini" type="button" id="emb">${esc(U.c_show)}</button>`;
- document.getElementById('xp').innerHTML=jobs.map(j=>{const d=j[l],tg=Array.isArray(j.tg)?j.tg:j.tg[l];return `<article class="job" style="--c:${j.c}">
+ const tg2=(x,l)=>(Array.isArray(x)?x:x[l]).map(v=>`<span class="tag">${esc(v)}</span>`).join('');
+ const kpH=(k,l)=>k?`<p class="kp"><b>${esc(k.n)}</b><span>${esc(k[l])}</span></p>`:'';
+ document.getElementById('xp').innerHTML=jobs.map(j=>{const d=j[l];return `<article class="job" style="--c:${j.c}">
  <div class="when">${esc(d.w)}<br>${esc(d.pl)}${j.now?`<br><span class="now">${esc(U.now)}</span>`:''}</div>
- <div><h3>${esc(j.co)}</h3><p class="rl">${esc(d.rl)}</p>${d.bz?`<p class="bz">${esc(d.bz)}</p>`:''}${j.kp?`<p class="kp"><b>${esc(j.kp.n)}</b><span>${esc(j.kp[l])}</span></p>`:''}
- <ul>${d.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
- <div class="tags">${tg.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div>
+ <div><h3>${esc(j.co)}</h3>${j.roles?'':`<p class="rl">${esc(d.rl)}</p>`}${d.bz?`<p class="bz">${esc(d.bz)}</p>`:''}
+ ${j.roles?`<div class="roles">${j.roles.map(r=>{const e=r[l];return `<div class="role" style="--c:${r.c}"><p class="rl">${esc(e.rl)} <span class="rw">· ${esc(e.w)}</span></p>${kpH(r.kp,l)}<ul>${e.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${tg2(r.tg,l)}</div>${r.more?`<a class="lnk sm" href="#proyectos">${esc(U.seeproj)}</a>`:''}</div>`}).join('')}</div>`
+ :`${kpH(j.kp,l)}<ul>${d.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tags">${tg2(j.tg,l)}</div>`}</div>
 </article>`}).join('');
  document.getElementById('cases').innerHTML=cases.map(c=>{const d=c[l];return `<article class="case" style="--c:${c.c}">
  <div class="txt">
